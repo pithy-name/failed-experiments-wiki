@@ -35,7 +35,7 @@ TEXT_DIR = REPO / ".cache" / "lw" / "text"
 FIELD_LABELS = [
     ("hypothesis", "HYPOTHESIS"), ("claim_scope", "SCOPE"), ("method", "METHOD"), ("models", "MODELS"), ("benchmarks", "BENCHMARKS"),
     ("result", "RESULT"), ("failure_type", "LIKELY REASON"), ("evidence_strength", "EVIDENCE"), ("checks_done", "CHECKS"),
-    ("limitations", "LIMITATIONS"), ("revival_conditions", "REVIVAL"), ("retry_welcome", "RETRY"), ("quote", "QUOTE"),
+    ("conclusion", "CONCLUSION"), ("limitations", "LIMITATIONS"), ("revival_conditions", "REVIVAL"), ("retry_welcome", "RETRY"), ("quote", "QUOTE"),
 ]
 LABEL = dict(FIELD_LABELS)
 
@@ -184,6 +184,7 @@ def entry_rows(data: dict) -> list[tuple[str, str, str]]:
         ("failure_type", data.get("failure_type"), "failure_type"),
         ("evidence_strength", data.get("evidence_strength"), "evidence_strength"),
         ("checks_done", data.get("checks_done"), "checks_done"),
+        ("conclusion", data.get("conclusion"), "conclusion"),
         ("limitations", data.get("limitations"), "limitations"),
         ("revival_conditions", data.get("revival_conditions"), "revival_conditions"),
         ("retry_welcome", data.get("retry_welcome"), "retry_welcome"),
