@@ -23,7 +23,7 @@ sys.path.insert(0, str(Path(__file__).resolve().parent))
 import lw  # noqa: E402
 import wikilib  # noqa: E402
 
-TEXT_FIELDS = ["title", "hypothesis", "claim_scope", "limitations", "revival_conditions"]
+TEXT_FIELDS = ["title", "hypothesis", "claim_scope", "conclusion", "limitations", "revival_conditions"]
 NUMBER_RE = re.compile(r"(?<![\w.])-?\d+(?:[.,]\d+)*%?(?![\w])")
 WORD_NUMBERS = {
     "0": "zero", "1": "one", "2": "two", "3": "three", "4": "four", "5": "five", "6": "six", "7": "seven",
