@@ -115,6 +115,11 @@ body:
       label: Checks done
       description: "Comma-separated tags, e.g. positive-control, noise-floor, bug-audit, seed-sweep. Optional."
   - type: textarea
+    id: conclusion
+    attributes:
+      label: Conclusion
+      description: "What should the next person avoid, or do differently? The takeaway, as the post concludes it, in your own words. Optional."
+  - type: textarea
     id: limitations
     attributes:
       label: Limitations
