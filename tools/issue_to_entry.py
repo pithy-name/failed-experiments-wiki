@@ -61,6 +61,7 @@ def form_answers(draft: dict, body: str) -> dict[str, str]:
         "failure_type": draft["failure_type"],
         "evidence_strength": draft["evidence_strength"],
         "checks_done": ", ".join(draft.get("checks_done", [])),
+        "conclusion": draft.get("conclusion", ""),
         "limitations": draft.get("limitations", ""),
         "revival_conditions": draft.get("revival_conditions", ""),
         "retry_welcome": "yes" if draft.get("retry_welcome") else "no",
@@ -123,6 +124,7 @@ LABELS = {
     "Likely reason": "failure_type",
     "Strength of evidence": "evidence_strength",
     "Checks done": "checks_done",
+    "Conclusion": "conclusion",
     "Limitations": "limitations",
     "Revival conditions": "revival_conditions",
     "Retry welcome": "retry_welcome",
@@ -251,7 +253,7 @@ def entry_from_fields(fields: dict[str, str]) -> tuple[dict, str]:
         "source": source,
         "info_hazard": INFO_HAZARD_FROM_FORM.get(get("info_hazard"), get("info_hazard")) or "none",
     }
-    for key in ("limitations", "revival_conditions"):
+    for key in ("conclusion", "limitations", "revival_conditions"):
         if get(key):
             data[key] = get(key)
     for key in ("benchmarks", "checks_done"):
