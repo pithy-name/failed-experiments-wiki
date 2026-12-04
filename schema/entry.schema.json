@@ -136,6 +136,7 @@
       "items": { "$ref": "#/$defs/tag" },
       "description": "e.g. positive-control, noise-floor, bug-audit, seed-sweep."
     },
+    "conclusion": { "type": "string", "description": "What the next person should avoid or do differently: the takeaway, as the source concludes it." },
     "limitations": { "type": "string", "description": "What was not tried." },
     "revival_conditions": { "type": "string", "description": "When it would be worth retrying." },
     "retry_welcome": {
