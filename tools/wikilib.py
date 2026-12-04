@@ -34,7 +34,7 @@ MAX_QUOTE_WORDS = 15
 # Order of top-level keys when an entry is written to disk.
 KEY_ORDER = [
     "id", "title", "research_area", "hypothesis", "claim_scope", "method", "models", "benchmarks",
-    "result", "failure_type", "evidence_strength", "checks_done", "limitations",
+    "result", "failure_type", "evidence_strength", "checks_done", "conclusion", "limitations",
     "revival_conditions", "retry_welcome", "evidence_level", "source", "contributor", "review",
     "dates", "related", "info_hazard",
 ]
@@ -71,6 +71,7 @@ FIELDS: list[tuple[str, str]] = [
     ("failure_type", "enum"),
     ("evidence_strength", "enum"),
     ("checks_done", "list"),
+    ("conclusion", "text"),
     ("limitations", "text"),
     ("revival_conditions", "text"),
     ("retry_welcome", "bool"),
@@ -302,7 +303,7 @@ _STOPWORDS = set(
 )
 _SEARCH_WEIGHTS = [
     ("title", 3), ("method", 3), ("research_area", 3), ("benchmarks", 3), ("models.name", 3),
-    ("hypothesis", 2), ("claim_scope", 2), ("source.title", 2), ("source.lw_tags", 2), ("checks_done", 2),
+    ("hypothesis", 2), ("claim_scope", 2), ("conclusion", 2), ("source.title", 2), ("source.lw_tags", 2), ("checks_done", 2),
     ("limitations", 1), ("revival_conditions", 1), ("failure_type", 1), ("result.direction", 1),
     ("models.developer", 1), ("source.authors", 1), ("source.quote", 1), ("source.section", 1),
     ("contributor.note", 1), ("review.reviewers.notes", 1),
