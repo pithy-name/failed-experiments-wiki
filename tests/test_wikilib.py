@@ -152,6 +152,15 @@ def test_search_matches_across_spelling_and_word_form(valid_entry):
     assert wikilib.search(entries, "jailbreak")["match_count"] == 1          # plural in the text, singular in the query
 
 
+def test_search_reads_the_conclusion(valid_entry):
+    """The conclusion says what to avoid, so a question about it must find the entry."""
+    entries = make_entries(valid_entry)
+    entries[0].data["conclusion"] = "Avoid monitoring persona space for cheating."
+    found = wikilib.search(entries, "persona")
+    assert [r["id"] for r in found["results"]] == ["fe-2026-0001"]
+    assert wikilib.validate_data(entries[0].data, quote_mode="cached") == []
+
+
 def test_a_word_every_entry_uses_counts_for_less_than_a_rare_one(valid_entry):
     """Common words used to pull unrelated entries level with the one real hit."""
     entries = make_entries(valid_entry) + make_entries(valid_entry)[:1]
