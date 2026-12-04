@@ -99,7 +99,8 @@ Rules for the sections:
   irrelevant from their titles go under Not found, named as "not opened".
 - **Where it went wrong:** use the entry's own `failure_type` value and its
   reasons. Do not upgrade "underpowered" to "does not work".
-- **What to avoid:** each pitfall traced to an entry ID. No generic advice.
+- **What to avoid:** each pitfall traced to an entry ID. Start from the
+  entry's `conclusion` when it has one. No generic advice.
 - **Worth retrying:** list an entry here when `retry_welcome` is true, or
   `evidence_strength` is `low`, or `failure_type` is `underpowered`,
   `implementation_bug_suspected`, `measurement_noise` or
