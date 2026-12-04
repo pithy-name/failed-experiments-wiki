@@ -50,7 +50,7 @@ ITEM_TABLES = {
     "related": ("entry_related", ["id", "relation"], {"id": "related_id"}),
 }
 FTS_COLUMNS = [
-    "title", "hypothesis", "claim_scope", "limitations", "revival_conditions", "source_title", "source_section",
+    "title", "hypothesis", "claim_scope", "conclusion", "limitations", "revival_conditions", "source_title", "source_section",
     "source_quote", "contributor_note", "body",
 ]
 SCALAR_FACETS = [
