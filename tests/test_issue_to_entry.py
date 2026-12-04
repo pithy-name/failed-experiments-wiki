@@ -76,6 +76,11 @@ low
 
 seed-sweep
 
+### Conclusion
+
+One steering vector at one layer does not move refusals; sweep layers before
+trusting a null.
+
 ### Limitations
 
 Only one layer was tried.
@@ -260,6 +265,8 @@ def test_issue_becomes_a_valid_human_entry(tmp_path):
     assert data["source"]["authors"] == ["Test Author", "Second Author"]
     assert data["source"]["type"] == "lesswrong"
     assert "benchmarks" not in data and "revival_conditions" not in data
+    assert data["conclusion"] == ("One steering vector at one layer does not move refusals; sweep layers before\n"
+                                  "trusting a null.")
     assert body.startswith("We stopped after one layer.") and "still part of the notes" in body
     assert wikilib.badges(data) == ["unreviewed", "retry-welcome"]
     assert wikilib.validate_data(data, quote_mode="cached") == []
