@@ -165,6 +165,12 @@ IDs are stable: refer to a decision as "DEC-07", never by position.
 | DEC-98 | Every file with IDs lists them in ID order, and status files describe `main` as it stands, never an unmerged pull request. | Asked by the maintainer, after `TODO.md` rows were added out of order and a draft described an unmerged pull request as done. |
 | DEC-99 | Prose in tracked files hard-wraps at 80 columns; tables, code and unbreakable URLs are exempt. An unwrapped line is wrapped when it is changed. | Asked by the maintainer in the review of pull request #10. 80 is the width the README already uses. |
 
+## L. Growing the corpus (2026-12-03)
+
+| ID | Decision | Reason given or recorded |
+|---|---|---|
+| DEC-100 | The demo video is finished: it is not re-recorded, re-narrated or tested. `tests/test_demo.py` is removed; `demo/` is left as it is. | Asked by the maintainer. The tests pinned the narration to the repository ("15 entries"), so every new entry failed CI, and the corpus will keep growing. |
+
 ## Findings worth reporting
 
 Not decisions, but things the build turned up that belong in the report.
