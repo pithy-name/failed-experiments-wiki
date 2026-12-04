@@ -123,7 +123,7 @@ missing part.
 
 Required unless marked optional. Closed lists must use exactly these values.
 
-Types: `title`, `hypothesis`, `claim_scope`, `limitations`,
+Types: `title`, `hypothesis`, `claim_scope`, `conclusion`, `limitations`,
 `revival_conditions` and every `source.*` text field are **one string each**,
 never a list. Put several points in one string as sentences. `research_area`,
 `method`, `benchmarks`, `checks_done`, `source.authors` and `source.lw_tags`
@@ -143,6 +143,7 @@ are lists of strings. `models` and `related` are lists of objects.
 | `failure_type` | The likely reason for the result, as far as the post says (the form calls it "Likely reason"): `hypothesis_false` (the idea, as scoped, seems wrong), `underpowered` (too little data or compute to tell), `implementation_bug_ruled_out`, `implementation_bug_suspected`, `measurement_noise`, `hyperparams_unexplored`, `infrastructure`, `worked_but_abandoned`, `unknown`. Choose `hypothesis_false` only when the post argues the idea itself does not hold. When the authors say only that the work "did not accomplish anything useful" and give no cause, that is `unknown`. |
 | `evidence_strength` | How strong the evidence is for the result, as scoped, whether it was null, neutral, smaller than expected or opposite: `low`, `medium`, `high`. One quick attempt with caveats is `low`. Careful controls, baselines and several setups is `high`. |
 | `checks_done` (optional) | Checks the post reports, as tags: e.g. `positive-control`, `baseline-comparison`, `seed-sweep`, `noise-floor`, `bug-audit`, `hyperparameter-sweep`. |
+| `conclusion` (optional) | What the next person should avoid or do differently: the takeaway, as the post concludes it, in your own words. Only what the post concludes; do not add your own advice. |
 | `limitations` (optional) | What was not tried, as the post says. |
 | `revival_conditions` (optional) | When it would be worth retrying, if the post says or clearly implies. |
 | `retry_welcome` | `true` when the evidence is weak enough that a better attempt is worthwhile (low evidence strength, underpowered, unexplored hyperparameters, suspected bug). Otherwise `false`. |
